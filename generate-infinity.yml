@@ -1,0 +1,93 @@
+name: Generate Infinity SVG
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create assets directory
+        run: mkdir -p assets
+
+      - name: Write infinity.svg
+        run: |
+          cat > assets/infinity.svg << 'SVGEOF'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+            <defs>
+              <radialGradient id="bgGrad" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#0d0d1a"/>
+                <stop offset="100%" stop-color="#020208"/>
+              </radialGradient>
+              <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="50%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="50%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="sg" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="22" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="pg">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="800" height="300" fill="url(#bgGrad)"/>
+            <ellipse cx="310" cy="150" rx="145" ry="88" fill="#7c3aed" opacity="0.09" filter="url(#sg)"/>
+            <ellipse cx="490" cy="150" rx="145" ry="88" fill="#06b6d4" opacity="0.09" filter="url(#sg)"/>
+            <path d="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" fill="none" stroke="#1e1b4b" stroke-width="26" stroke-linecap="round"/>
+            <path d="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" fill="none" stroke="url(#lg1)" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)" opacity="0.95"/>
+            <path d="M400,150 C400,245 585,245 585,150 C585,55 400,55 400,150 C400,245 215,245 215,150 C215,55 400,55 400,150" fill="none" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)" opacity="0.5"/>
+            <path d="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" fill="none" stroke="#e0f2fe" stroke-width="1.2" stroke-linecap="round" opacity="0.28" stroke-dasharray="5 18">
+              <animate attributeName="stroke-dashoffset" from="0" to="-900" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <circle r="8" fill="#a78bfa" filter="url(#pg)" opacity="0.95"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="5" fill="#c4b5fd" filter="url(#pg)" opacity="0.65"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-0.22s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="3" fill="#ede9fe" filter="url(#pg)" opacity="0.4"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-0.45s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="7" fill="#22d3ee" filter="url(#pg)" opacity="0.9"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-2s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="4.5" fill="#67e8f9" filter="url(#pg)" opacity="0.6"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-2.22s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="5" fill="#f0abfc" filter="url(#pg)" opacity="0.75"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-1s" repeatCount="indefinite" rotate="auto"/></circle>
+            <circle r="3" fill="#f5d0fe" filter="url(#pg)" opacity="0.45"><animateMotion path="M400,150 C400,55 215,55 215,150 C215,245 400,245 400,150 C400,55 585,55 585,150 C585,245 400,245 400,150" dur="4s" begin="-1.22s" repeatCount="indefinite" rotate="auto"/></circle>
+            <text x="250" y="122" font-family="'Courier New',monospace" font-size="12" fill="#8b5cf6" opacity="0" filter="url(#glow)">&lt;AI/><animate attributeName="opacity" values="0;0.8;0" dur="5s" begin="0s" repeatCount="indefinite"/></text>
+            <text x="256" y="186" font-family="'Courier New',monospace" font-size="11" fill="#06b6d4" opacity="0" filter="url(#glow)">def &#x221E;<animate attributeName="opacity" values="0;0.7;0" dur="5s" begin="1.4s" repeatCount="indefinite"/></text>
+            <text x="486" y="122" font-family="'Courier New',monospace" font-size="12" fill="#06b6d4" opacity="0" filter="url(#glow)">ML()<animate attributeName="opacity" values="0;0.8;0" dur="5s" begin="0.7s" repeatCount="indefinite"/></text>
+            <text x="488" y="186" font-family="'Courier New',monospace" font-size="11" fill="#a78bfa" opacity="0" filter="url(#glow)">&#x2207;&#x03B8;<animate attributeName="opacity" values="0;0.7;0" dur="5s" begin="2s" repeatCount="indefinite"/></text>
+            <circle cx="400" cy="150" r="4" fill="#f0abfc" opacity="0.9" filter="url(#pg)"><animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="218" cy="106" r="2" fill="#c4b5fd" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="0.3s" repeatCount="indefinite"/></circle>
+            <circle cx="582" cy="106" r="2" fill="#67e8f9" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="1.1s" repeatCount="indefinite"/></circle>
+            <circle cx="218" cy="194" r="2" fill="#a78bfa" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="2.1s" repeatCount="indefinite"/></circle>
+            <circle cx="582" cy="194" r="2" fill="#22d3ee" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="0.8s" repeatCount="indefinite"/></circle>
+            <circle cx="308" cy="62" r="2" fill="#f0abfc" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="1.5s" repeatCount="indefinite"/></circle>
+            <circle cx="492" cy="62" r="2" fill="#06b6d4" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="0.9s" repeatCount="indefinite"/></circle>
+            <circle cx="308" cy="238" r="2" fill="#8b5cf6" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="2.3s" repeatCount="indefinite"/></circle>
+            <circle cx="492" cy="238" r="2" fill="#bae6fd" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="1.7s" repeatCount="indefinite"/></circle>
+          </svg>
+          SVGEOF
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/infinity.svg
+          git diff --cached --quiet || git commit -m "chore: regenerate infinity SVG"
+          git push
