@@ -45,25 +45,25 @@
 
 ### ***Programming Languages***
 
-<img src="https://skillicons.dev/icons?i=python,java,c,js,ts,go&theme=dark" alt="Python, Java, C, JavaScript, TypeScript and Go" />
+<img src="https://skillicons.dev/icons?i=python,java,c,js,ts,go&theme=dark" alt="Programming languages" />
 
 <br/>
 
 ### ***AI · Machine Learning · Data Science***
 
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,sklearn&theme=dark" alt="PyTorch, TensorFlow, OpenCV and Scikit-learn" />
+<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,sklearn&theme=dark" alt="AI and machine learning technologies" />
 
 <br/>
 
 ### ***Frontend · Backend***
 
-<img src="https://skillicons.dev/icons?i=react,vite,tailwind,fastapi,flask,django&theme=dark" alt="React, Vite, Tailwind CSS, FastAPI, Flask and Django" />
+<img src="https://skillicons.dev/icons?i=react,vite,tailwind,fastapi,flask,django&theme=dark" alt="Development frameworks" />
 
 <br/>
 
 ### ***Databases · Developer Tools***
 
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,git,github,docker,linux,vscode&theme=dark" alt="PostgreSQL, MongoDB, SQLite, Git, GitHub, Docker, Linux and VS Code" />
+<img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,git,github,docker,linux,vscode&theme=dark" alt="Databases and developer tools" />
 
 <br/>
 
@@ -80,6 +80,7 @@
 
 <table>
 <tr>
+
 <td width="50%" valign="top">
 
 <div align="center">
@@ -123,6 +124,7 @@
 <a href="https://github.com/Renu436/BB84_Quantum_Project"><em>View Repository →</em></a>
 
 </td>
+
 </tr>
 </table>
 
@@ -142,15 +144,21 @@
 <div align="center">
 
 <a href="https://github.com/Renu436">
-  <img width="48%" src="https://github-readme-stats.vercel.app/api?username=Renu436&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&include_all_commits=true" alt="GitHub statistics" />
-</a>
-<a href="https://github.com/Renu436">
-  <img width="48%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Renu436&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Most used programming languages" />
+  <img
+    width="75%"
+    src="https://streak-stats.demolab.com?user=Renu436&theme=tokyonight&hide_border=true"
+    alt="GitHub contribution streak"
+  />
 </a>
 
 <br/><br/>
 
-<img width="70%" src="https://streak-stats.demolab.com?user=Renu436&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
+<a href="https://github.com/Renu436?tab=repositories">
+  <img
+    src="https://img.shields.io/badge/EXPLORE_MY_REPOSITORIES-181717?style=for-the-badge&logo=github&logoColor=white"
+    alt="Explore my repositories"
+  />
+</a>
 
 </div>
 
@@ -161,16 +169,20 @@
 <div align="center">
 
 <picture>
+
   <source
     media="(prefers-color-scheme: dark)"
     srcset="https://raw.githubusercontent.com/Renu436/Renu436/output/github-contribution-grid-snake-dark.svg" />
+
   <source
     media="(prefers-color-scheme: light)"
     srcset="https://raw.githubusercontent.com/Renu436/Renu436/output/github-contribution-grid-snake.svg" />
+
   <img
     src="https://raw.githubusercontent.com/Renu436/Renu436/output/github-contribution-grid-snake.svg"
     alt="Animated GitHub contribution graph"
     width="100%" />
+
 </picture>
 
 </div>
@@ -184,7 +196,7 @@
 <img src="https://img.shields.io/badge/Computer_Vision-111827?style=flat-square&logo=opencv&logoColor=white" alt="Computer Vision" />
 <img src="https://img.shields.io/badge/Generative_AI-111827?style=flat-square&logo=openai&logoColor=white" alt="Generative AI" />
 <img src="https://img.shields.io/badge/LLMs-111827?style=flat-square" alt="Large Language Models" />
-<img src="https://img.shields.io/badge/RAG-111827?style=flat-square" alt="Retrieval Augmented Generation" />
+<img src="https://img.shields.io/badge/RAG-111827?style=flat-square" alt="RAG" />
 <img src="https://img.shields.io/badge/AI_Agents-111827?style=flat-square" alt="AI Agents" />
 <img src="https://img.shields.io/badge/Quantum_Computing-111827?style=flat-square" alt="Quantum Computing" />
 
@@ -203,7 +215,10 @@
 <br/>
 
 <a href="https://github.com/Renu436">
-  <img src="https://komarev.com/ghpvc/?username=Renu436&style=flat-square&color=6C63FF&label=PROFILE+VIEWS" alt="Profile views" />
+  <img
+    src="https://komarev.com/ghpvc/?username=Renu436&style=flat-square&color=6C63FF&label=PROFILE+VIEWS"
+    alt="Profile views"
+  />
 </a>
 
 </div>
