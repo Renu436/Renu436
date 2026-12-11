@@ -1,42 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">Code-powered infinity</title>
-  <desc id="desc">A neon infinity loop with programming symbols and code motifs.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
   <defs>
-    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a855f7"/>
-      <stop offset=".48" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#22d3ee"/>
+    <linearGradient id="codeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#62D9FF" />
+      <stop offset="50%" stop-color="#6C63FF" />
+      <stop offset="100%" stop-color="#62D9FF" />
     </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
     </filter>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#64748b" opacity=".28"/>
-    </pattern>
+
+    <path id="codeInfinity" d="M 450,155 C 355,35 165,35 165,155 C 165,275 355,275 450,155 C 545,35 735,35 735,155 C 735,275 545,275 450,155 Z" />
   </defs>
-  <rect width="1200" height="360" rx="22" fill="#070b18"/>
-  <rect width="1200" height="360" rx="22" fill="url(#dots)"/>
-  <g fill="none" stroke="url(#flow)" stroke-width="13" stroke-linecap="round" filter="url(#glow)">
-    <path d="M160 180 C160 55 330 55 480 180 C630 305 800 305 960 180 C800 55 630 55 480 180 C330 305 160 305 160 180Z" opacity=".96"/>
-  </g>
-  <path d="M160 180 C160 55 330 55 480 180 C630 305 800 305 960 180 C800 55 630 55 480 180 C330 305 160 305 160 180Z"
-        fill="none" stroke="#dbeafe" stroke-width="2" opacity=".65"/>
-  <g font-family="monospace" font-weight="700" text-anchor="middle">
-    <text x="310" y="132" font-size="26" fill="#f0abfc">def build():</text>
-    <text x="310" y="165" font-size="20" fill="#c4b5fd">return ideas</text>
-    <text x="310" y="202" font-size="25" fill="#67e8f9">{ }  [ ]  ( )</text>
-    <text x="800" y="132" font-size="25" fill="#67e8f9">if (curious)</text>
-    <text x="800" y="165" font-size="21" fill="#93c5fd">learn(); create();</text>
-    <text x="800" y="202" font-size="25" fill="#c4b5fd">&lt;/code&gt;  =&gt;  ∞</text>
-    <text x="600" y="333" font-size="15" letter-spacing="5" fill="#94a3b8">CODE  ·  CREATE  ·  REPEAT</text>
-  </g>
-  <g fill="#67e8f9">
-    <circle cx="160" cy="180" r="5"/><circle cx="480" cy="180" r="5"/>
-    <circle cx="960" cy="180" r="5"/><circle cx="800" cy="305" r="4"/>
-  </g>
-  <g fill="#c084fc">
-    <circle cx="330" cy="55" r="4"/><circle cx="630" cy="305" r="4"/>
-    <circle cx="960" cy="180" r="2" opacity=".6"/>
-  </g>
+
+  <style>
+    .fn-text { font: 600 13px "JetBrains Mono", Consolas, monospace; fill: #e2e8f0; }
+    .kw { fill: #6C63FF; }
+    .fn { fill: #62D9FF; }
+    .comment { font: 400 11px "JetBrains Mono", Consolas, monospace; fill: #64748b; }
+    .pulse-dash {
+      stroke-dasharray: 280 1220;
+      animation: runLoop 4.5s linear infinite;
+    }
+    @keyframes runLoop { to { stroke-dashoffset: -1500; } }
+  </style>
+
+  
+  <rect width="900" height="300" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.5" />
+
+  
+  <text x="450" y="34" text-anchor="middle" class="fn-text">
+    <tspan class="kw">while</tspan> (curious) { <tspan class="fn">explore</tspan>(); <tspan class="fn">build</tspan>(); <tspan class="fn">ship</tspan>(); }
+  </text>
+
+  
+  <use href="#codeInfinity" fill="none" stroke="#1f2937" stroke-width="6" />
+  <use href="#codeInfinity" fill="none" stroke="url(#codeGrad)" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)" class="pulse-dash" />
+
+  
+  <circle r="5" fill="#ffffff" filter="url(#softGlow)">
+    <animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#codeInfinity" /></animateMotion>
+  </circle>
+
+  
+  
+  <circle cx="165" cy="155" r="7" fill="#0d1117" stroke="#62D9FF" stroke-width="2.5" />
+  <text x="148" y="151" text-anchor="end" class="fn-text">learn()</text>
+  <text x="148" y="167" text-anchor="end" class="comment">// AI · CV · Quantum</text>
+
+  
+  <circle cx="290" cy="66" r="6" fill="#0d1117" stroke="#62D9FF" stroke-width="2" />
+  <text x="290" y="52" text-anchor="middle" class="comment">01. research</text>
+
+  
+  <circle cx="290" cy="244" r="6" fill="#0d1117" stroke="#6C63FF" stroke-width="2" />
+  <text x="290" y="268" text-anchor="middle" class="comment">02. prototype</text>
+
+  
+  <circle cx="450" cy="155" r="10" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5" />
+  <circle cx="450" cy="155" r="3.5" fill="#62D9FF" />
+
+  
+  <circle cx="610" cy="66" r="6" fill="#0d1117" stroke="#6C63FF" stroke-width="2" />
+  <text x="610" y="52" text-anchor="middle" class="comment">03. architect</text>
+
+  
+  <circle cx="610" cy="244" r="6" fill="#0d1117" stroke="#62D9FF" stroke-width="2" />
+  <text x="610" y="268" text-anchor="middle" class="comment">04. iterate</text>
+
+  
+  <circle cx="735" cy="155" r="7" fill="#0d1117" stroke="#62D9FF" stroke-width="2.5" />
+  <text x="752" y="151" text-anchor="start" class="fn-text">build()</text>
+  <text x="752" y="167" text-anchor="start" class="comment">// Full-Stack · Agents</text>
 </svg>
