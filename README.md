@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <img src="assets/infinity-engine.svg" width="100%" alt="Code-powered infinity" />
